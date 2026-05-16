@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nikita Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:linear-gradient(135deg,#000000,#111111,#f9a8d4,#1a1a1a,#fbcfe8,#000000);
+    color:white;
+    overflow-x:hidden;
+}
+
+/* BACKGROUND GLOW */
+
+body::before{
+    content:'';
+    position:fixed;
+    width:600px;
+    height:600px;
+    background:linear-gradient(45deg,#f9a8d4,#f9a8d4);
+    border-radius:50%;
+    filter:blur(180px);
+    top:-150px;
+    left:-150px;
+    opacity:0.7;
+    animation:float1 8s ease-in-out infinite;
+    z-index:-1;
+}
+
+body::after{
+    content:'';
+    position:fixed;
+    width:500px;
+    height:500px;
+    background:linear-gradient(45deg,#000000,#2b2b2b);
+    border-radius:50%;
+    filter:blur(180px);
+    bottom:-150px;
+    right:-150px;
+    opacity:0.5;
+    animation:float2 10s ease-in-out infinite;
+    z-index:-1;
+}
+
+/* NAVBAR */
+
+header{
+    position:fixed;
+    width:100%;
+    top:0;
+    z-index:1000;
+    padding:20px 8%;
+    background:rgba(0,0,0,0.4);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:bold;
+}
+
+.logo span{
+    color:#f9a8d4;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+}
+
+nav ul li{
+    margin-left:25px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:#f9a8d4;
+}
+
+/* HERO SECTION */
+
+.home{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:120px 10%;
+}
+
+.particles::before,
+.particles::after{
+    content:'';
+    position:fixed;
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    background:#f9a8d4;
+    box-shadow:
+    100px 200px #f9a8d4,
+    300px 400px #f9a8d4,
+    600px 150px #f9a8d4,
+    900px 500px #f9a8d4,
+    1200px 250px #f9a8d4;
+    animation:particleMove 15s linear infinite;
+    opacity:0.5;
+}
+
+@keyframes particleMove{
+    0%{
+        transform:translateY(0px);
+    }
+
+    100%{
+        transform:translateY(-1000px);
+    }
+}
+
+.home-content{
+    animation:fadeIn 2s ease;
+}
+
+.profile-container{
+    margin-bottom:30px;
+    animation:floatProfile 5s ease-in-out infinite;
+}
+
+.profile-img{
+    width:220px;
+    height:220px;
+    border-radius:50%;
+    object-fit:cover;
+    border:6px solid #f9a8d4;
+    box-shadow:0 0 35px rgba(249,168,212,0.9);
+    animation:glow 3s infinite ease-in-out;
+}
+
+.home-content h1{
+    font-size:78px;
+    margin-bottom:20px;
+    color:#ffffff;
+    font-weight:900;
+    text-shadow:0 0 20px rgba(249,168,212,0.9);
+}
+
+.home-content h1 span{
+    color:#f9a8d4;
+}
+
+.typing{
+    font-size:38px;
+    color:#ffffff;
+    font-weight:bold;
+    text-shadow:0 0 12px rgba(249,168,212,0.8);
+    overflow:hidden;
+    border-right:3px solid #f9a8d4;
+    white-space:nowrap;
+    width:0;
+    margin:auto;
+    animation:typing 4s steps(30,end) forwards,
+    blink 0.8s infinite;
+}
+
+.home-content p{
+    max-width:800px;
+    margin:auto;
+    margin-top:25px;
+    line-height:1.8;
+    font-size:18px;
+    color:#cbd5e1;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:35px;
+    padding:15px 40px;
+    border-radius:40px;
+    background:linear-gradient(45deg,#f9a8d4,#f9a8d4);
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+    transition:0.4s;
+}
+
+.btn:hover{
+    transform:scale(1.12);
+    box-shadow:0 0 45px rgba(249,168,212,1);
+}
+
+/* SECTION */
+
+section{
+    padding:100px 10%;
+}
+
+.heading{
+    text-align:center;
+    font-size:52px;
+    margin-bottom:60px;
+    color:#ffffff;
+    font-weight:800;
+    letter-spacing:2px;
+    text-shadow:0 0 15px rgba(249,168,212,0.9);
+}
+
+/* GLASS CARD */
+
+.container{
+    display:flex;
+    flex-wrap:wrap;
+    gap:25px;
+    justify-content:center;
+}
+
+.card{
+    width:320px;
+    padding:30px;
+    border-radius:25px;
+    background:rgba(0,0,0,0.45);
+    border:1px solid rgba(249,168,212,0.25);
+    backdrop-filter:blur(12px);
+    transition:0.5s;
+    animation:fadeCard 1.5s ease;
+}
+
+.card:hover{
+    transform:translateY(-15px) scale(1.05) rotate(1deg);
+    box-shadow:0 0 40px rgba(249,168,212,0.9);
+}
+
+.card h3{
+    margin-bottom:15px;
+    color:#f9a8d4;
+}
+
+.card p{
+    line-height:1.7;
+    color:#cbd5e1;
+}
+
+/* ABOUT */
+
+.about-box{
+    background:rgba(0,0,0,0.45);
+    padding:40px;
+    border-radius:25px;
+    backdrop-filter:blur(12px);
+    border:1px solid rgba(249,168,212,0.25);
+    line-height:1.9;
+    animation:up 1.5s ease;
+}
+
+/* SKILLS */
+
+.skill{
+    width:180px;
+    text-align:center;
+    padding:22px;
+    border-radius:18px;
+    font-size:22px;
+    font-weight:bold;
+    background:rgba(0,0,0,0.45);
+    border:1px solid rgba(249,168,212,0.25);
+    transition:0.4s;
+}
+
+.skill:hover{
+    background:linear-gradient(45deg,#f9a8d4,#ffb6c1);
+    transform:scale(1.12) rotate(2deg);
+    box-shadow:0 0 30px rgba(249,168,212,0.8);
+}
+
+/* CONTACT */
+
+.contact-box{
+    text-align:center;
+    padding:40px;
+    border-radius:25px;
+    background:rgba(0,0,0,0.45);
+    border:1px solid rgba(249,168,212,0.25);
+    backdrop-filter:blur(12px);
+    line-height:2;
+}
+
+footer{
+    text-align:center;
+    padding:25px;
+    background:rgba(0,0,0,0.45);
+    margin-top:50px;
+    animation:fadeIn 2s ease;
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes up{
+    from{
+        opacity:0;
+        transform:translateY(50px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes typing{
+    from{
+        width:0;
+    }
+
+    to{
+        width:100%;
+    }
+}
+
+@keyframes blink{
+    50%{
+        border-color:transparent;
+    }
+}
+
+@keyframes float1{
+    0%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(40px);
+    }
+
+    100%{
+        transform:translateY(0px);
+    }
+}
+
+@keyframes float2{
+    0%{
+        transform:translateX(0px);
+    }
+
+    50%{
+        transform:translateX(-40px);
+    }
+
+    100%{
+        transform:translateX(0px);
+    }
+}
+
+@keyframes floatProfile{
+    0%{
+        transform:translateY(0px) rotate(0deg);
+    }
+
+    50%{
+        transform:translateY(-18px) rotate(2deg);
+    }
+
+    100%{
+        transform:translateY(0px) rotate(0deg);
+    }
+}
+
+@keyframes glow{
+    0%{
+        box-shadow:0 0 20px rgba(249,168,212,0.5);
+    }
+
+    50%{
+        box-shadow:0 0 45px rgba(249,168,212,1);
+    }
+
+    100%{
+        box-shadow:0 0 20px rgba(249,168,212,0.5);
+    }
+}
+
+@keyframes fadeCard{
+    from{
+        opacity:0;
+        transform:translateY(40px) scale(0.9);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0px) scale(1);
+    }
+}
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+    nav{
+        flex-direction:column;
+    }
+
+    nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+        margin-top:10px;
+    }
+
+    .home-content h1{
+        font-size:42px;
+    }
+
+    .typing{
+        font-size:24px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="particles"></div>
+
+<header>
+<nav>
+
+<h2 class="logo">Nikita<span>khemnar</span></h2>
+
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#education">Education</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#certificates">Certificates</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+</nav>
+</header>
+
+<!-- HOME -->
+
+<section class="home" id="home">
+
+<div class="home-content">
+
+<div class="profile-container">
+<img src="photo.png.jpeg" alt="Nikita" class="profile-img">
+</div>
+
+<h1>Hello, I'm <span>Nikita</span></h1>
+
+<div class="typing">Computer Science Student</div>
+
+<p>
+I am pursuing my B.Tech degree from MITAOE Alandi, Pune.
+A motivated and detail-oriented Computer Science student with a keen interest in software development, modern web technologies and user-focused design.
+</p>
+
+<a href="#contact" class="btn">Contact Me</a>
+<a href="#" class="btn">Download Resume</a>
+
+</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+<h2 class="heading">About Me</h2>
+
+<div class="about-box">
+
+<p>
+My name is Nikita Manik Khemnar, and I am currently pursuing a Bachelor of Technology degree in Computer Science from MITAOE College of Engineering, Alandi, Pune. I possess a strong foundation in HTML, CSS, JavaScript, Python and C programming. I am enthusiastic about learning emerging technologies and continuously improving my technical and creative skills. Apart from academics, I enjoy sketching, photography and dance, which contribute to my creativity and personal growth.
+</p>
+
+<br>
+
+<p><strong>Date of Birth:</strong> 31 May 2007</p>
+<p><strong>Location:</strong> Alandi, Pune - 412105</p>
+<p><strong>Email:</strong> 202501040403@mitaoe.ac.in</p>
+
+</div>
+
+</section>
+
+<!-- EDUCATION -->
+
+<section id="education">
+
+<h2 class="heading">Education</h2>
+
+<div class="container">
+
+<div class="card">
+<h3>B.Tech - Computer Science</h3>
+<p>MITAOE Alandi, Pune</p>
+<p>Year : 2026</p>
+</div>
+
+<div class="card">
+<h3>12th Standard</h3>
+<p>Residential Junior College</p>
+<p>Percentage : 75%</p>
+</div>
+
+<div class="card">
+<h3>10th Standard</h3>
+<p>Dnyansampada English Medium School</p>
+<p>Percentage : 90%</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- STATS -->
+
+<section id="stats">
+
+<h2 class="heading">Achievements</h2>
+
+<div class="container">
+
+<div class="card">
+<h3>10+</h3>
+<p>Professional Certifications</p>
+</div>
+
+<div class="card">
+<h3>5+</h3>
+<p>Technical Skills</p>
+</div>
+
+<div class="card">
+<h3>2+</h3>
+<p>Academic Projects</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+
+<h2 class="heading">Skills</h2>
+
+<div class="container">
+
+<div class="skill">HTML - 90%</div>
+<div class="skill">CSS - 85%</div>
+<div class="skill">JavaScript - 75%</div>
+<div class="skill">Python - 80%</div>
+<div class="skill">C - 70%</div>
+
+</div>
+
+</section>
+
+<!-- CERTIFICATES -->
+
+<section id="certificates">
+
+<h2 class="heading">Certificates</h2>
+
+<div class="container">
+
+<div class="card">
+<h3>IBM Certificate</h3>
+<p>Learn JavaScript</p>
+</div>
+
+<div class="card">
+<h3>IBM Certificate</h3>
+<p>Data Visualization</p>
+</div>
+
+<div class="card">
+<h3>NASSCOM Certificate</h3>
+<p>101 - 30 Hours Course</p>
+</div>
+
+<div class="card">
+<h3>Python Essentials</h3>
+<p>Python Essentials - Level 1</p>
+</div>
+
+<div class="card">
+<h3>Python Essentials</h3>
+<p>Python Essentials - Level 2</p>
+</div>
+
+<div class="card">
+<h3>Anthropic Certificate</h3>
+<p>AI Fluency for Nonprofits</p>
+</div>
+
+<div class="card">
+<h3>Anthropic Certificate</h3>
+<p>AI Fluency for Students</p>
+</div>
+
+<div class="card">
+<h3>Anthropic Certificate</h3>
+<p>AI Fluency: Frameworks and Foundations</p>
+</div>
+
+<div class="card">
+<h3>Anthropic Certificate</h3>
+<p>Claude 101</p>
+</div>
+
+<div class="card">
+<h3>Linux Certificate</h3>
+<p>Linux Fundamentals</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+
+<h2 class="heading">Projects</h2>
+
+<div class="container">
+
+<div class="card">
+<h3>Portfolio Website</h3>
+<p>Designed and developed a responsive personal portfolio website using HTML and CSS with modern interface design principles and smooth user experience.</p>
+</div>
+
+<div class="card">
+<h3>Recipe Website</h3>
+<p>Developed a responsive recipe website featuring structured content layout and visually appealing user interface design.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- SOCIAL LINKS -->
+
+<section id="social">
+
+<h2 class="heading">Connect With Me</h2>
+
+<div class="container">
+
+
+<div class="card">
+<h3>Email</h3>
+<p>202501040403@mitaoe.ac.in</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+<h2 class="heading">Contact Me</h2>
+
+<div class="contact-box">
+
+<p><strong>Name:</strong> Nikita Manik Khemnar</p>
+<p><strong>Email:</strong> 202501040403@mitaoe.ac.in</p>
+<p><strong>Phone:</strong> 82089XXXXX</p>
+<p><strong>Location:</strong> Alandi, Pune - 412105</p>
+
+</div>
+
+</section>
+
+<footer>
+<p>© 2026 Nikita Khemnar | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>
